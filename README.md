@@ -34,3 +34,25 @@ A Single Page Application that works as an interactive portfolio. It fetches rea
 
 - **Success:** with the correct username, the repository array appears in the console and no error is shown on the page<img width="1712" height="684" alt="Afisare_Array_Repos_User_Valid" src="https://github.com/user-attachments/assets/c6c757dc-6890-4b97-854e-6d6cece55077" />
 - **Non-existent user:** with a fake username, the message "Utilizatorul nu există" appears in red on the page<img width="1733" height="676" alt="Eroare_La_User_Invalid" src="https://github.com/user-attachments/assets/d51266cc-176f-4312-a5b3-b00a8e58854b" />
+
+
+## Step 3 - Dynamic Project Cards
+
+- Added the function `creeazaCard(proiect)` that builds one card (`<article>`) for a single repository
+- Each card shows:
+  - The project name (`<h3>`)
+  - The description (`<p>`)
+  - The star count (`<p>` with the `stele` class)
+- Missing descriptions (`null` from the API) are replaced with "Fără descriere" using the `||` operator
+- Added the function `afiseazaProiecte(lista)` that clears the container and appends one card per item
+- `afiseazaProiecte` receives the list as a **parameter** instead of reading the global array, so it can be reused with filtered and sorted lists in Step 5
+- Used `textContent` instead of `innerHTML`, because the data comes from an external server and `innerHTML` would interpret HTML tags (security risk)
+- Cards are displayed in a responsive CSS grid (`grid-template-columns: repeat(auto-fill, minmax(260px, 1fr))`)
+- Called `afiseazaProiecte(proiecte)` inside the `try` block, right after the JSON is parsed
+
+## Error Handling Tests
+- **Missing description:** repositories without a description display "Fără descriere" instead of "null"
+  <img width="1900" height="909" alt="Captură de ecran 2026-12-10 000704" src="https://github.com/user-attachments/assets/288b5d02-b8d1-49ca-968e-abdee807d58d" />
+  <img width="1902" height="909" alt="Captură de ecran 2026-12-10 000722" src="https://github.com/user-attachments/assets/0153d061-2186-41a0-aee8-50ab631f76ce" />
+
+
