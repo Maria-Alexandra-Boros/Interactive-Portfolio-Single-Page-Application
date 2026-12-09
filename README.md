@@ -1,0 +1,36 @@
+# Interactive Portfolio (SPA)
+
+A Single Page Application that works as an interactive portfolio. It fetches real project data from the GitHub API and will include an editable "Studies & Experience" section saved in the browser.
+
+> **Status:** work in progress 
+## Step 0 - Project Setup
+
+- Created the project folder with `index.html`(main page), `style.css`(visual elements described) and `script.js`(the logic)
+- Initialized a Git repository and made the first commit ("initial commit")
+- Used the VS Code **Live Server** extension to run the page in the browser
+
+## Step 1 - Page Structure and SPA Navigation
+
+- Built the HTML skeleton (basic design I will redo after the logic is complete) with two sections in the same file: **Projects** and **Studies & Experience** (hoping to add an "about me" page when done with the logic)
+- Navigation is handled only with JavaScript (no page reload)
+- Each menu button points to its section through a `data-sectiune` attribute
+- The function `arataSectiunea(id)` hides all sections (adds the `ascuns` class), shows the selected one (removes `ascuns`) and marks the active button with `classList.toggle`
+- A `click` event listener is attached to every navigation button
+
+## Step 2 - Fetching Data from the GitHub API
+
+- Created async function `incarcaProiecte()` that requests the repository list from my GitHub
+- Used `fetch` with `async/await`
+- Checked `response.ok` and threw custom errors for failed requests:
+  - `404` shows "Utilizatorul nu există" 
+- Parsed the response with `response.json()` and stored it in the global array `proiecte`
+- The original array is never modified, so it can be reused later for filtering and sorting
+- Wrapped the request in `try...catch`
+- Errors are shown directly in the page (red text in `#mesaj-proiecte`), not only in the console
+- A message is shown when the connection fails (`TypeError`)
+- "Se încarcă..." is displayed while the data loads
+
+## Error Handling Tests
+
+- **Success:** with the correct username, the repository array appears in the console and no error is shown on the page<img width="1712" height="684" alt="Afisare_Array_Repos_User_Valid" src="https://github.com/user-attachments/assets/c6c757dc-6890-4b97-854e-6d6cece55077" />
+- **Non-existent user:** with a fake username, the message "Utilizatorul nu există" appears in red on the page<img width="1733" height="676" alt="Eroare_La_User_Invalid" src="https://github.com/user-attachments/assets/d51266cc-176f-4312-a5b3-b00a8e58854b" />
