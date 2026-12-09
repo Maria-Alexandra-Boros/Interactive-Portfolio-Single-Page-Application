@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portofoliul meu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Portofoliul meu</h1>
+    <nav>
+      <button class="nav-btn activ" data-sectiune="proiecte">Proiecte</button>
+      <button class="nav-btn" data-sectiune="studii">Studii &amp; Experiență</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- SECȚIUNEA 1: PROIECTE -->
+    <section id="proiecte" class="sectiune">
+      <h2>Proiecte</h2>
+
+      <div class="controale">
+        <input type="text" id="cautare" placeholder="Caută după nume...">
+        <select id="filtru-limbaj">
+          <option value="toate">Toate limbajele</option>
+        </select>
+        <select id="sortare">
+          <option value="noi">Data: cele mai noi</option>
+          <option value="vechi">Data: cele mai vechi</option>
+        </select>
+      </div>
+
+      <p id="mesaj-proiecte"></p>
+      <div id="lista-proiecte" class="grid"></div>
+    </section>
+
+    <!-- SECȚIUNEA 2: STUDII -->
+    <section id="studii" class="sectiune ascuns">
+      <h2>Studii &amp; Experiență</h2>
+
+      <form id="formular-studii">
+        <input type="text" id="institutie" placeholder="Instituție" required>
+        <input type="text" id="perioada" placeholder="Perioadă (ex: 2023 - prezent)" required>
+        <textarea id="descriere" placeholder="Descriere" required></textarea>
+        <button type="submit">Adaugă</button>
+      </form>
+
+      <div id="lista-studii"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
