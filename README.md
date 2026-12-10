@@ -63,3 +63,24 @@ A Single Page Application that works as an interactive portfolio. It fetches rea
 - Generated one `<option>` element for each language with `createElement` and added it to the `#filtru-limbaj` dropdown
 - Kept the default "Toate limbajele" option from the HTML
 <img width="593" height="392" alt="Captură de ecran 2026-12-10 131243" src="https://github.com/user-attachments/assets/85d123a5-642d-4c29-9e59-6ac90f807895" />
+
+## Step 5 - Working Search and Filtering functionalities: finding and displaying repo searched by name and language (and that can sort by date)
+- Attached `input` listener for the text field and `change` listeners for the dropdowns
+- All three call the same function, `actualizeaza()`, which reads the current values, filters, sorts and displays found data
+```javascript
+campCautare.addEventListener("input", actualizeaza);
+filtruLimbaj.addEventListener("change", actualizeaza);
+selectSortare.addEventListener("change", actualizeaza);
+```
+- Combined filter: the name must match the text AND the language must match the selected one
+- Search is case-insensitive (`toLowerCase`) and ignores extra spaces (`trim`) 
+- Sorted by `created_at` using `sort` with a comparator on `Date` objects
+- The original `proiecte` array is never modified: `filter` returns a new array and sorting is done on the copy array
+<img width="1917" height="558" alt="Captură de ecran 2026-12-10 150320" src="https://github.com/user-attachments/assets/cf9a7be3-2add-45b9-bb94-566e46115edc" />
+<img width="1915" height="551" alt="Captură de ecran 2026-12-10 150333" src="https://github.com/user-attachments/assets/5c892f70-e513-472a-9c44-cbc4246ce2cc" />
+<img width="680" height="390" alt="Captură de ecran 2026-12-10 152151" src="https://github.com/user-attachments/assets/7c1475ad-91c7-41be-801f-1212024a4970" />
+
+- Shows a "no projects found" message when nothing matches
+<img width="484" height="231" alt="Captură de ecran 2026-12-10 153041" src="https://github.com/user-attachments/assets/8b5c7747-6c7c-474a-93e4-2a450b801976" />
+
+
