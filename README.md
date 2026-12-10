@@ -56,3 +56,10 @@ A Single Page Application that works as an interactive portfolio. It fetches rea
   <img width="1902" height="909" alt="Captură de ecran 2026-12-10 000722" src="https://github.com/user-attachments/assets/0153d061-2186-41a0-aee8-50ab631f76ce" />
 
 
+## Step 4 - Programming language dropdown
+- Extracted the unique programming languages from the `proiecte` array returned by the API
+- Used `map` to get the `language` field, `filter` to remove `null` values and `Set` (or `filter` + `indexOf`) to remove duplicates
+- Sorted the languages alphabetically
+- Generated one `<option>` element for each language with `createElement` and added it to the `#filtru-limbaj` dropdown
+- Kept the default "Toate limbajele" option from the HTML
+<img width="593" height="392" alt="Captură de ecran 2026-12-10 131243" src="https://github.com/user-attachments/assets/85d123a5-642d-4c29-9e59-6ac90f807895" />
