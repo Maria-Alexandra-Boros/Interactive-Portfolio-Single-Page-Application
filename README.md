@@ -94,5 +94,6 @@ localStorage.setItem(STORAGE_KEY, JSON.stringify(studies));
 - If nothing was ever saved (`null`), the section starts with default values
 - Cards are rendered with `createElement` and `textContent` (never `innerHTML`, because the text comes from the user)
 - The new cards can be deleted from developer tools, not from the interface (for now)
-<img width="421" height="689" alt="Captură de ecran 2026-12-10 203636" src="https://github.com/user-attachments/assets/8bf6579c-156e-4709-a8b2-79bfb2d0896d" /> <img width="409" height="801" alt="Captură de ecran 2026-12-10 203752" src="https://github.com/user-attachments/assets/adc6c001-f578-4987-9a75-76a5a243ecc5" />
+  
+<img width="370" height="630" alt="Captură de ecran 2026-12-10 203636" src="https://github.com/user-attachments/assets/8bf6579c-156e-4709-a8b2-79bfb2d0896d" /> <img width="350" height="750" alt="Captură de ecran 2026-12-10 203752" src="https://github.com/user-attachments/assets/adc6c001-f578-4987-9a75-76a5a243ecc5" />
 
