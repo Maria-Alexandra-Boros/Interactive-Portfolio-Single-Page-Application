@@ -7,17 +7,35 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
+  <header class="topbar">
     <h1>Portfolio</h1>
     <nav>
-      <button class="nav-btn active" data-section="projects">Projects</button>
+      <button class="nav-btn active" data-section="about">About me</button>
+      <button class="nav-btn" data-section="projects">Projects</button>
       <button class="nav-btn" data-section="studies">Studies &amp; Experience</button>
     </nav>
   </header>
 
   <main>
-    <!-- SECȚIUNEA 1: PROIECTE -->
-    <section id="projects" class="section">
+     <!-- SECTIUNEA 1: ABOUT ME -->
+    <section id="about" class="section">
+      <div class="about-layout">
+        <img src="poza.jpeg" alt="Poza" class="about-photo">
+        <div class="about-text">
+          <h2>About me</h2>
+          <p>
+            Hi!
+            <br><br>
+            I'm Maria-Alexandra Boroș, a second-year student at the Faculty of
+            Automatic Control and Computer Science, UNSTPB. I live in Bucharest.
+            I enjoy drawing, listening to music and playing sports.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECȚIUNEA 2: PROIECTE -->
+    <section id="projects" class="section hidden">
       <h2>Projects</h2>
 
       <div class="controls">
@@ -35,7 +53,7 @@
       <div id="list-projects" class="grid"></div>
     </section>
 
-    <!-- SECȚIUNEA 2: STUDII -->
+    <!-- SECȚIUNEA 3: STUDII -->
     <section id="studies" class="section hidden">
       <h2>Studies &amp; Experience</h2>
 
