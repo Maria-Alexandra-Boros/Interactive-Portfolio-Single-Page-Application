@@ -26,31 +26,6 @@ const URL_API = "https://api.github.com/users/Maria-Alexandra-Boros/repos?per_pa
 let proiecte = [];  
 const mesajProiecte = document.getElementById("mesaj-proiecte");
 
-async function incarcaProiecte() {
-  mesajProiecte.className = "";
-  mesajProiecte.textContent = "Se încarcă...";
-
-  try {
-    const response = await fetch(URL_API);
-
-    if (response.status === 404) {
-      throw new Error("Utilizatorul nu există");
-    }
-    if (!response.ok) {
-      throw new Error(`Eroare HTTP: ${response.status}`);
-    }
-
-    proiecte = await response.json();
-
-    console.log(proiecte);  
-    mesajProiecte.textContent = "";
-  } 
-  catch (eroare) 
-  {
-    mesajProiecte.className = "eroare";
-      mesajProiecte.textContent = eroare.message;
-  }
-}
 
 // carduri proiecte
 const listaProiecte = document.getElementById("lista-proiecte");
@@ -82,6 +57,27 @@ function afiseazaProiecte(lista) {
   });
 }
 
+//Dropdown de limbaje generat din date
+
+const filtruLimbaj = document.getElementById("filtru-limbaj");
+
+function extrageLimbaje(lista) {
+  return lista
+    .map(p => p.language)                      // a: doar câmpul language
+    .filter(l => l !== null)                   // b: scoatem null
+    .filter((l, i, arr) => arr.indexOf(l) === i) // c: scoatem dublurile
+    .sort();                                   // d: ordine alfabetică
+}
+
+function genereazaOptiuni(limbaje) {
+  limbaje.forEach(limbaj => {                  // e: câte un <option> per limbaj
+    const optiune = document.createElement("option");
+    optiune.value = limbaj;
+    optiune.textContent = limbaj;
+    filtruLimbaj.append(optiune);
+  });
+}
+
 async function incarcaProiecte() {
   mesajProiecte.className = "";
   mesajProiecte.textContent = "Se încarcă...";
@@ -99,6 +95,7 @@ async function incarcaProiecte() {
     proiecte = await response.json();
 
     afiseazaProiecte(proiecte);
+    genereazaOptiuni(extrageLimbaje(proiecte));
     mesajProiecte.textContent = "";
   } catch (eroare) {
     mesajProiecte.className = "eroare";
