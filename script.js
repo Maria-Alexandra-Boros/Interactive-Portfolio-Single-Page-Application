@@ -1,128 +1,128 @@
 //Functionalitati standard SPA
 
 // Selectăm elementele 
-const butoane = document.querySelectorAll(".nav-btn");
-const sectiuni = document.querySelectorAll(".sectiune");
+const buttons = document.querySelectorAll(".nav-btn");
+const section = document.querySelectorAll(".section");
 
 //Arată o singură secțiune după id
-function arataSectiunea(id) {
-  sectiuni.forEach(s => s.classList.add("ascuns"));
-  document.getElementById(id).classList.remove("ascuns");
-  butoane.forEach(btn => {
-    btn.classList.toggle("activ", btn.dataset.sectiune === id);
+function showSection(id) {
+  section.forEach(s => s.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+  buttons.forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.section === id);
   });
 }
 
 //Legăm funcția de click, pe fiecare buton
-butoane.forEach(btn => {
+buttons.forEach(btn => {
   btn.addEventListener("click", () => {
-    arataSectiunea(btn.dataset.sectiune);
+    showSection(btn.dataset.section);
   });
 });
 
 // Logica pentru incarcarea proiectelor de pe GitHub
 const URL_API = "https://api.github.com/users/Maria-Alexandra-Boros/repos?per_page=100";
 
-let proiecte = [];  
-const mesajProiecte = document.getElementById("mesaj-proiecte");
+let projects = [];  
+const projectMessage = document.getElementById("message-projects");
 
 
-// carduri proiecte
-const listaProiecte = document.getElementById("lista-proiecte");
+// carduri projects
+const projectList = document.getElementById("list-projects");
 
-function creeazaCard(proiect) {
+function createCard(project) {
   const card = document.createElement("article");
   card.className = "card";
 
-  const titlu = document.createElement("h3");
-  titlu.textContent = proiect.name;
+  const title = document.createElement("h3");
+  title.textContent = project.name;
 
-  const descriere = document.createElement("p");
-  descriere.textContent = proiect.description || "Fără descriere";
+  const description = document.createElement("p");
+  description.textContent = project.description || "No description";
 
-  const stele = document.createElement("p");
-  stele.className = "stele";
-  stele.textContent = `★ ${proiect.stargazers_count}`;
+  const stars = document.createElement("p");
+  stars.className = "stars";
+  stars.textContent = `★ ${project.stargazers_count}`;
 
-  card.append(titlu, descriere, stele);
+  card.append(title, description, stars);
 
   return card;
 }
 
-function afiseazaProiecte(lista) {
-  listaProiecte.textContent = "";
+function displayProjects(list) {
+  projectList.textContent = "";
 
-  lista.forEach(proiect => {
-    listaProiecte.append(creeazaCard(proiect));
+  list.forEach(project => {
+    projectList.append(createCard(project));
   });
 }
 
 //Dropdown de limbaje generat din date
 
-const filtruLimbaj = document.getElementById("filtru-limbaj");
+const languageFilter = document.getElementById("filter-language");
 
-function extrageLimbaje(lista) {
-  return lista
+function extractLanguages(list) {
+  return list
     .map(p => p.language)                      // doar campul language
     .filter(l => l !== null)                   // scoatem null
     .filter((l, i, arr) => arr.indexOf(l) === i) // scoatem dublurile
-    .sort();                                   // ordine alfabetica
+    .sort();                                   // order alfabetica
 }
 
-function genereazaOptiuni(limbaje) {
-  limbaje.forEach(limbaj => {                  // cate un <option> per limbaj
-    const optiune = document.createElement("option");
-    optiune.value = limbaj;
-    optiune.textContent = limbaj;
-    filtruLimbaj.append(optiune);
+function generateOptions(limbaje) {
+  limbaje.forEach(language => {                  // cate un <option> per language
+    const option = document.createElement("option");
+    option.value = language;
+    option.textContent = language;
+    languageFilter.append(option);
   });
 }
 
-//cautarea proiectelor dupa limbaj, nume, vechime
+//cautarea proiectelor dupa language, nume, vechime
 
-const campCautare = document.getElementById("cautare");
-const selectSortare = document.getElementById("sortare");
+const searchField = document.getElementById("search");
+const sortSelection = document.getElementById("sort");
 
-function actualizeaza() {
+function update() {
   // dacă datele nu s au incarcat inca nu facem nimic
-  if (proiecte.length === 0) return;
+  if (projects.length === 0) return;
 
   // citim valorile curente din inputuri
-  const text = campCautare.value.toLowerCase().trim();
-  const limbaj = filtruLimbaj.value;
-  const ordine = selectSortare.value;
+  const text = searchField.value.toLowerCase().trim();
+  const language = languageFilter.value;
+  const order = sortSelection.value;
 
   // array nou pt text si limbaj
-  const rezultat = proiecte.filter(p =>
+  const result = projects.filter(p =>
     p.name.toLowerCase().includes(text) &&
-    (limbaj === "toate" || p.language === limbaj)
+    (language === "all" || p.language === language)
   );
 
   // sortare dupa data a arrayului nou
-  rezultat.sort((a, b) => {
-    const diferenta = new Date(a.created_at) - new Date(b.created_at);
-    return ordine === "noi" ? -diferenta : diferenta;
+  result.sort((a, b) => {
+    const dif = new Date(a.created_at) - new Date(b.created_at);
+    return order === "new" ? -dif : dif;
   });
 
-  // mesaj pentru listă goală
-  mesajProiecte.className = "";
-  mesajProiecte.textContent = rezultat.length === 0 ? "Niciun proiect găsit" : "";
+  // message pentru listă goală
+  projectMessage.className = "";
+  projectMessage.textContent = result.length === 0 ? "No project found" : "";
 
   //reafișăm
-  afiseazaProiecte(rezultat);
+  displayProjects(result);
 }
 
 // transmitem referinta la functie
-campCautare.addEventListener("input", actualizeaza);
-filtruLimbaj.addEventListener("change", actualizeaza);
-selectSortare.addEventListener("change", actualizeaza);
+searchField.addEventListener("input", update);
+languageFilter.addEventListener("change", update);
+sortSelection.addEventListener("change", update);
 
 //afisare generala
-async function incarcaProiecte() 
+async function loadProjects() 
 {
 
-  mesajProiecte.className = "";
-  mesajProiecte.textContent = "Se încarcă...";
+  projectMessage.className = "";
+  projectMessage.textContent = "Loading...";
 
   try
   {
@@ -130,33 +130,129 @@ async function incarcaProiecte()
 
     if (response.status === 404) 
       {
-        throw new Error("Utilizatorul nu există");
+        throw new Error("User not found");
       } 
     if (!response.ok)
       {
-        throw new Error(`Eroare HTTP: ${response.status}`);
+        throw new Error(`error HTTP: ${response.status}`);
       }
 
-    proiecte = await response.json();
+    projects = await response.json();
 
-    genereazaOptiuni(extrageLimbaje(proiecte));
-    mesajProiecte.textContent = "";
-    actualizeaza();
+    generateOptions(extractLanguages(projects));
+    projectMessage.textContent = "";
+    update();
   } 
-  catch (eroare) 
+  catch (error) 
   {
-    mesajProiecte.className = "eroare";
+    projectMessage.className = "error";
 
-    if (eroare instanceof TypeError) 
+    if (error instanceof TypeError) 
       {
-        mesajProiecte.textContent = "Nu se poate conecta la server. Verifică conexiunea la internet.";
+        projectMessage.textContent = "Cannot connect to server. Please check your internet connection.";
       } 
     else 
       {
-        mesajProiecte.textContent = eroare.message;
+        projectMessage.textContent = error.message;
       }
   }
 
 }
 
-incarcaProiecte();
+///Sectiunea studies and experience
+const STORAGE_KEY = "studies";
+const studiesForm = document.getElementById("studies-form");
+const studiesList = document.getElementById("studies-list");
+
+// date default 
+const defaultStudies = 
+[
+  { id: 1, institution: "NAPA Romania", period: "07/2024 - 09/2024", description: "Junior Programmer" },
+  { id: 2, institution: "UNSTPB - Automatic Control and Computer Science", period: "2025 - 2029", description: "Bachelor's degree" },
+  { id: 3, institution: "Vasile Alecsandri National College", period: "2021 - 2025", description: "High School Diploma" }
+];
+
+// citeste din localStorage sau returneaza defaultStudies daca nu exista
+function loadStudies() {
+  const text = localStorage.getItem(STORAGE_KEY);
+
+  if (text === null) {
+    return defaultStudies;
+  }
+
+  try {
+    return JSON.parse(text);
+  } catch (error) {
+    return []; 
+  }
+}
+
+// salveaza in localStorage
+function saveStudies()
+{
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(studies));
+}
+
+// construieste un card pentru fiecare studiu
+function createStudyCard(study)
+{
+  const card = document.createElement("article");
+  card.className = "card";
+
+  const institution = document.createElement("h3");
+  institution.textContent = study.institution;
+
+  const period = document.createElement("p");
+  period.className = "study-period";
+  period.textContent = study.period;
+
+  const description = document.createElement("p");
+  description.textContent = study.description;
+
+  card.append(institution, period, description);
+
+  return card;
+}
+
+// parcurgem lista de studii si afisam cardurile
+function displayStudies() {
+  studiesList.textContent = "";
+
+  studies.forEach(study => {
+    studiesList.append(createStudyCard(study));
+  });
+}
+
+studiesForm.addEventListener("submit", (event) => {
+  // oprim un refresh al paginii
+  event.preventDefault();
+
+  // citire si validare valori
+  const institutionValue = document.getElementById("institution").value.trim();
+  const periodValue = document.getElementById("period").value.trim();
+  const descriptionValue = document.getElementById("description").value.trim();
+
+  if (institutionValue === "" || periodValue === "" || descriptionValue === "") {
+    return;
+  }
+
+  // creare obiect nou si adaugare in array
+  const newStudy = {
+    id: Date.now(),
+    institution: institutionValue,
+    period: periodValue,
+    description: descriptionValue
+  };
+  studies.push(newStudy);
+
+  // salvare si reafișare
+  saveStudies();
+  displayStudies();
+  studiesForm.reset();
+});
+
+// la încărcarea paginii, citim studiile din localStorage și le afișăm
+let studies = loadStudies();
+displayStudies();
+
+loadProjects();

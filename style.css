@@ -1,8 +1,8 @@
-.ascuns { display: none; }
+.hidden { display: none; }
 
-.nav-btn.activ { font-weight: bold; text-decoration: underline; }
+.nav-btn.active { font-weight: bold; text-decoration: underline; }
 
-.eroare { color: crimson; }
+.error { color: crimson; }
 
 .grid {
   display: grid;
@@ -19,4 +19,20 @@
 }
 
 .card h3 { margin-top: 0; }
-.card .stele { font-weight: bold; }
+.card .stars { font-weight: bold; }
+
+#studies-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 500px;
+  margin-bottom: 24px;
+}
+
+#studies-list {
+  display: grid;
+  gap: 12px;
+  max-width: 500px;
+}
+
+.study-period { color: #666; font-style: italic; }

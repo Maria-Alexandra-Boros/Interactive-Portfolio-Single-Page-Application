@@ -1,52 +1,52 @@
 <!DOCTYPE html>
-<html lang="ro">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Portofoliul meu</title>
+  <title>Welcome to my portfolio!</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <h1>Portofoliul meu</h1>
+    <h1>Portfolio</h1>
     <nav>
-      <button class="nav-btn activ" data-sectiune="proiecte">Proiecte</button>
-      <button class="nav-btn" data-sectiune="studii">Studii &amp; Experiență</button>
+      <button class="nav-btn active" data-section="projects">Projects</button>
+      <button class="nav-btn" data-section="studies">Studies &amp; Experience</button>
     </nav>
   </header>
 
   <main>
     <!-- SECȚIUNEA 1: PROIECTE -->
-    <section id="proiecte" class="sectiune">
-      <h2>Proiecte</h2>
+    <section id="projects" class="section">
+      <h2>Projects</h2>
 
-      <div class="controale">
-        <input type="text" id="cautare" placeholder="Caută după nume...">
-        <select id="filtru-limbaj">
-          <option value="toate">Toate limbajele</option>
+      <div class="controls">
+        <input type="text" id="search" placeholder="Search by name...">
+        <select id="filter-language">
+          <option value="all">All Languages</option>
         </select>
-        <select id="sortare">
-          <option value="noi">Data: cele mai noi</option>
-          <option value="vechi">Data: cele mai vechi</option>
+        <select id="sort">
+          <option value="new">Date: newest</option>
+          <option value="old">Date: oldest</option>
         </select>
       </div>
 
-      <p id="mesaj-proiecte"></p>
-      <div id="lista-proiecte" class="grid"></div>
+      <p id="message-projects"></p>
+      <div id="list-projects" class="grid"></div>
     </section>
 
     <!-- SECȚIUNEA 2: STUDII -->
-    <section id="studii" class="sectiune ascuns">
-      <h2>Studii &amp; Experiență</h2>
+    <section id="studies" class="section hidden">
+      <h2>Studies &amp; Experience</h2>
 
-      <form id="formular-studii">
-        <input type="text" id="institutie" placeholder="Instituție" required>
-        <input type="text" id="perioada" placeholder="Perioadă (ex: 2023 - prezent)" required>
-        <textarea id="descriere" placeholder="Descriere" required></textarea>
-        <button type="submit">Adaugă</button>
+      <form id="studies-form">
+        <input type="text" id="institution" placeholder="Institution" required>
+        <input type="text" id="period" placeholder="Period (e.g., 2023 - present)" required>
+        <textarea id="description" placeholder="Description" required></textarea>
+        <button type="submit">Add</button>
       </form>
 
-      <div id="lista-studii"></div>
+      <div id="studies-list"></div>
     </section>
   </main>
 
