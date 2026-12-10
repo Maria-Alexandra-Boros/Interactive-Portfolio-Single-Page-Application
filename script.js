@@ -63,14 +63,14 @@ const filtruLimbaj = document.getElementById("filtru-limbaj");
 
 function extrageLimbaje(lista) {
   return lista
-    .map(p => p.language)                      // a: doar câmpul language
-    .filter(l => l !== null)                   // b: scoatem null
-    .filter((l, i, arr) => arr.indexOf(l) === i) // c: scoatem dublurile
-    .sort();                                   // d: ordine alfabetică
+    .map(p => p.language)                      // doar campul language
+    .filter(l => l !== null)                   // scoatem null
+    .filter((l, i, arr) => arr.indexOf(l) === i) // scoatem dublurile
+    .sort();                                   // ordine alfabetica
 }
 
 function genereazaOptiuni(limbaje) {
-  limbaje.forEach(limbaj => {                  // e: câte un <option> per limbaj
+  limbaje.forEach(limbaj => {                  // cate un <option> per limbaj
     const optiune = document.createElement("option");
     optiune.value = limbaj;
     optiune.textContent = limbaj;
@@ -78,33 +78,85 @@ function genereazaOptiuni(limbaje) {
   });
 }
 
-async function incarcaProiecte() {
+//cautarea proiectelor dupa limbaj, nume, vechime
+
+const campCautare = document.getElementById("cautare");
+const selectSortare = document.getElementById("sortare");
+
+function actualizeaza() {
+  // dacă datele nu s au incarcat inca nu facem nimic
+  if (proiecte.length === 0) return;
+
+  // citim valorile curente din inputuri
+  const text = campCautare.value.toLowerCase().trim();
+  const limbaj = filtruLimbaj.value;
+  const ordine = selectSortare.value;
+
+  // array nou pt text si limbaj
+  const rezultat = proiecte.filter(p =>
+    p.name.toLowerCase().includes(text) &&
+    (limbaj === "toate" || p.language === limbaj)
+  );
+
+  // sortare dupa data a arrayului nou
+  rezultat.sort((a, b) => {
+    const diferenta = new Date(a.created_at) - new Date(b.created_at);
+    return ordine === "noi" ? -diferenta : diferenta;
+  });
+
+  // mesaj pentru listă goală
+  mesajProiecte.className = "";
+  mesajProiecte.textContent = rezultat.length === 0 ? "Niciun proiect găsit" : "";
+
+  //reafișăm
+  afiseazaProiecte(rezultat);
+}
+
+// transmitem referinta la functie
+campCautare.addEventListener("input", actualizeaza);
+filtruLimbaj.addEventListener("change", actualizeaza);
+selectSortare.addEventListener("change", actualizeaza);
+
+//afisare generala
+async function incarcaProiecte() 
+{
+
   mesajProiecte.className = "";
   mesajProiecte.textContent = "Se încarcă...";
 
-  try {
+  try
+  {
     const response = await fetch(URL_API);
 
-    if (response.status === 404) {
-      throw new Error("Utilizatorul nu există");
-    }
-    if (!response.ok) {
-      throw new Error(`Eroare HTTP: ${response.status}`);
-    }
+    if (response.status === 404) 
+      {
+        throw new Error("Utilizatorul nu există");
+      } 
+    if (!response.ok)
+      {
+        throw new Error(`Eroare HTTP: ${response.status}`);
+      }
 
     proiecte = await response.json();
 
-    afiseazaProiecte(proiecte);
     genereazaOptiuni(extrageLimbaje(proiecte));
     mesajProiecte.textContent = "";
-  } catch (eroare) {
+    actualizeaza();
+  } 
+  catch (eroare) 
+  {
     mesajProiecte.className = "eroare";
-    if (eroare instanceof TypeError) {
-      mesajProiecte.textContent = "Nu se poate conecta la server. Verifică conexiunea la internet.";
-    } else {
-      mesajProiecte.textContent = eroare.message;
-    }
+
+    if (eroare instanceof TypeError) 
+      {
+        mesajProiecte.textContent = "Nu se poate conecta la server. Verifică conexiunea la internet.";
+      } 
+    else 
+      {
+        mesajProiecte.textContent = eroare.message;
+      }
   }
+
 }
 
 incarcaProiecte();
