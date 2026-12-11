@@ -96,3 +96,9 @@ localStorage.setItem(STORAGE_KEY, JSON.stringify(studies));
 - The new cards can be deleted from developer tools, not from the interface (for now)
   
 <img width="370" height="630" alt="Captură de ecran 2026-12-10 203636" src="https://github.com/user-attachments/assets/8bf6579c-156e-4709-a8b2-79bfb2d0896d" /> <img width="350" height="750" alt="Captură de ecran 2026-12-10 203752" src="https://github.com/user-attachments/assets/adc6c001-f578-4987-9a75-76a5a243ecc5" />
+
+## Step 7 - Delete function for Studies & Experience page
+- WIP
+
+## Lighthouse report
+<img width="2346" height="752" alt="image" src="https://github.com/user-attachments/assets/293fd670-7c57-4402-9b00-56554c385ef8" />
